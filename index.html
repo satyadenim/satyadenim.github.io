@@ -6,6 +6,12 @@
   <meta name="description" content="Satya Denim — custom denim & jeans for men & women. Pick your wash & size, add to cart, order on WhatsApp." />
   <title>Satya Denim</title>
   <link rel="stylesheet" href="styles.css" />
+  <!-- Google Fonts Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Bodoni Moda Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -14,12 +20,12 @@
       <div class="brand">
         <div class="brand-logo" id="brandLogo">S</div>
         <div>
-          <div class="brand-name" id="brandName">Satya Denim</div>
-          <div class="brand-tag" id="brandTag">Custom Denim & Jeans • Men & Women</div>
+           <span class="brand-name" id="brandName">Satya Denim</span>
         </div>
       </div>
       <div class="header-actions">
         <a class="nav-link" href="size-guide.html">📏 Size Guide</a>
+        <a class="nav-link" href="style-guide.html">🧵 Style Guide</a>
         <nav class="social-top" id="socialTop" aria-label="Social links"></nav>
         <a class="btn-wa js-wa-general" href="#" target="_blank" rel="noopener"><span class="js-wa-icon"></span> <span>Chat</span></a>
         <button class="btn-cart-head" id="headerCart" aria-label="Open cart">🛒 <span class="cart-count-pill" id="cartCount">0</span></button>
@@ -28,36 +34,29 @@
   </header>
 
   <section class="hero">
-    <!-- Auto-rotating cascading background slideshow (filled by app.js). No overlay — crisp image. -->
-    <div class="hero-slides" id="heroSlides" aria-hidden="true"></div>
+    <div class="hero-overlay"></div>
 
-    <!-- Auto-rotating Offers widget (no click) on the RIGHT -->
-    <div class="offer-widget" id="offerWidget" aria-label="Exclusive offers">
-      <span class="offer-fire">🔥</span>
-      <span class="offer-badge-label" id="offerTitle">Exclusive Offers</span>
-      <span class="offer-ticker" id="offerTicker"></span>
+    <!-- RIGHT-side expandable OFFERS / CLEARANCE tab (auto-peeks to attract) -->
+    <div class="hero-offer-tab" id="heroOffer" role="button" tabindex="0" aria-label="Exclusive offers">
+      <div class="hero-offer-square">
+        <span class="hero-offer-emoji">🎁</span>
+        <span class="hero-offer-label">OFFERS</span>
+      </div>
+      <div class="hero-offer-panel"><span class="hero-offer-text"></span></div>
     </div>
 
     <div class="container hero-content">
-      <!-- Localized readability "plate" behind the text only (keeps image crisp elsewhere) -->
-      <div class="hero-copy">
-        <h1 id="heroTitle">Style that <span class="hi-bounce">fits</span> <span class="hi-gold">you</span></h1>
-        <p id="heroText">Custom denim &amp; jeans for men &amp; women. Pick your wash &amp; size, add to cart, order on WhatsApp.</p>
-      </div>
-
-      <!-- 3 hero action buttons -->
+      <h1 class="hero-bodoni" id="heroTitle">Style that's <span>designed for you</span></h1>
+      <p id="heroText">Custom denim &amp; jeans for men &amp; women.</p>
       <div class="hero-actions">
-        <button class="hero-btn hero-btn-new" id="btnNew">
-          <span class="hb-anim hb-new"></span>
-          <span class="hb-text">New Arrivals</span>
+        <button class="hero-btn hb-new" data-collection="New">
+          <span class="hb-icon hb-new-icon">✨</span> New Arrivals
         </button>
-        <button class="hero-btn hero-btn-men" id="btnMen">
-          <span class="hb-anim hb-mustache">〰</span>
-          <span class="hb-text">Shop Men's</span>
+        <button class="hero-btn hb-men" data-collection="Men">
+          <span class="hb-icon"><svg class="ic-mustache" viewBox="0 0 64 24" aria-hidden="true"><path d="M32 8 C28 8 24 14 16 14 C10 14 8 10 6 10 C8 13 10 17 17 17 C25 17 29 11 32 11 C35 11 39 17 47 17 C54 17 56 13 58 10 C56 10 54 14 48 14 C40 14 36 8 32 8 Z"/></svg></span> Shop Men's
         </button>
-        <button class="hero-btn hero-btn-women" id="btnWomen">
-          <span class="hb-anim hb-nosering">◗</span>
-          <span class="hb-text">Shop Women's</span>
+        <button class="hero-btn hb-women" data-collection="Women">
+          <span class="hb-icon"><svg class="ic-nosering" viewBox="0 0 32 32" aria-hidden="true"><path d="M11 6 a10 10 0 1 0 10 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="4.5" r="2.4" fill="currentColor"/></svg></span> Shop Women's
         </button>
       </div>
     </div>
@@ -67,7 +66,7 @@
   <section class="section" id="catalog">
     <div class="container">
       <div class="section-head">
-        <h2 id="shopLabel">✨ New Arrivals</h2>
+        <h2 id="shopLabel">Our Denim Styles</h2>
         <p>Tap a style to choose wash, size or a custom tailored fit.</p>
       </div>
       <div class="filters" id="filters"></div>
@@ -75,28 +74,64 @@
     </div>
   </section>
 
-  <footer class="footer">
-    <div class="container footer-grid">
-      <div>
-        <h3 id="footBrand">Satya Denim</h3>
-        <p>Quality custom denim & jeans for men & women, tailored to your perfect fit.</p>
+<footer class="site-footer">
+  <div class="container footer-grid">
+
+    <!-- COL 1 : Brand / Tagline / Proprietor  (all from config.js) -->
+    <div class="col">
+      <div class="brand-name" id="footBrand"></div>
+      <p class="brand-tag" id="footTagline"></p>
+      <br>
+      <h3 id="footProp"></h3>
+    </div>
+
+    <!-- COL 2 : Contact / Address / Timing / Directions  (all from config.js) -->
+    <div class="col">
+      <h3>Contact us</h3>
+      <div class="fitem"><span class="ic">📞</span><a id="footPhone" href="#"></a></div>
+      <div class="fitem"><span class="ic">📍</span>
+        <div id="footLocation"></div>
       </div>
-      <div>
-        <h3>Contact</h3>
-        <div class="footer-row">📞 <a id="footPhone" href="#">+256 700 000 000</a></div>
-        <div class="footer-row">📍 <span id="footLocation">Kampala, Uganda</span></div>
-        <div class="footer-row">🕒 <span id="footHours">Mon–Sat: 8AM – 7PM</span></div>
-      </div>
-      <div>
-        <h3>Links</h3>
-        <div class="footer-row">📏 <a href="size-guide.html">Size Guide</a></div>
-        <div class="footer-row">💬 <a class="js-wa-general" href="#" target="_blank" rel="noopener">WhatsApp us</a></div>
-        <div class="footer-follow">Follow us</div>
-        <div class="footer-socials" id="footSocials"></div>
+      <div class="fitem"><span class="ic">🕒</span> <span id="footHours"></span></div>
+      <a class="dir-btn" id="footDir" href="#" target="_blank" rel="noopener noreferrer">🧭 Get Directions</a>
+    </div>
+
+    <!-- COL 3 : Mini Map (src injected from config.js → cfg.mapEmbed) -->
+    <div class="col">
+      <h3>Find us</h3>
+      <div class="map-wrap">
+        <iframe id="footMap" src="" width="600" height="450" style="border:0;" allowfullscreen=""
+        loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
       </div>
     </div>
-    <div class="container footer-bottom">© <span id="footYear">2026</span> <span>Satya Denim</span>. All rights reserved.</div>
-  </footer>
+
+    <!-- COL 4 : Links / Follow us  (socials from config.js) -->
+    <div class="col">
+      <h3>Links</h3>
+     <div class="footer-actions">
+       <a class="nav-link" href="size-guide.html">📏 Size Guide</a>
+       <br><br>
+       <a class="nav-link" href="style-guide.html">🧵 Style Guide</a>
+     </div>
+     <h3 class="mt">Follow us</h3>
+    <nav class="socials" id="footSocials" aria-label="Social links"></nav>
+    </div>
+  </div>
+
+  <!-- Single-line bottom  (year / brand / credit from config.js) -->
+<div class="container footer-bottom">
+  <span class="copy">© <span id="footYear">2026</span> <span id="footBrandBottom">Satya Denim</span>. All rights reserved.</span>
+  <span class="footer-credit">
+    Designed by <span id="footCreditName">Krishna Andhe</span>
+    <a id="footCreditLink" href="#" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="currentColor">
+        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+      </svg>
+      <span>Link</span>
+    </a>
+  </span>
+</div>
+</footer>
 
   <a class="fab-wa js-wa-general" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><span class="js-wa-icon"></span></a>
   <button class="fab-cart" id="fabCart" aria-label="Open cart">🛒<span class="fab-count" id="fabCartCount">0</span></button>
@@ -106,10 +141,15 @@
   <div class="pd-modal" id="pdModal" aria-label="Product options">
     <button class="pd-close" id="pdClose" aria-label="Close">&times;</button>
     <div class="pd-inner">
-      <div class="pd-media"><img id="pdImg" src="" alt="" /></div>
+      <div class="pd-media">
+        <img id="pdImg" src="" alt="" />
+        <span class="pd-view-label" id="pdViewLabel"></span>
+        <div class="pd-thumbs" id="pdThumbs"></div>
+      </div>
       <div class="pd-content">
         <span class="pd-meta" id="pdMeta"></span>
         <h3 class="pd-name" id="pdName"></h3>
+        <span class="pd-badge" id="pdBadge"></span>
         <div class="pd-price" id="pdPrice"></div>
         <div id="pdOptions"></div>
         <button class="btn-wa pd-add" id="pdAddBtn">🛒 Add to Cart</button>
@@ -121,8 +161,8 @@
     <div class="cart-head"><h3>Your Order</h3><button class="cart-close" id="cartClose" aria-label="Close">&times;</button></div>
     <div class="cart-body" id="cartBody"></div>
     <div class="cart-footer" id="cartFooter">
-      <div class="cart-total-row"><span>Estimated total</span><strong id="cartTotal">UGX 0</strong></div>
-      <p class="cart-note">Final price confirmed on WhatsApp (+ tailoring & measurements).</p>
+      <div class="cart-total-row"><span>Estimated total</span><strong id="cartTotal">₹ 0</strong></div>
+      <p class="cart-note">Final price confirmed on WhatsApp (Fittings).</p>
       <a class="btn-wa cart-send" id="cartSendBtn" href="#" target="_blank" rel="noopener"><span class="js-wa-icon"></span> Send Order on WhatsApp</a>
       <button class="cart-clear" id="cartClearBtn">Clear cart</button>
     </div>

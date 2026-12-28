@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Satya Denim — Style Guide. Denim colours, washes & full colour x finish matrix with codes and how each look is made." />
+  <title>Style Guide — Satya Denim</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- ===== Style Guide grid tuning: 5 cards on PC, 2 on mobile ===== -->
+<style>
+  /* Force explicit column counts instead of auto-fill.
+     If your grid container uses a different class, add it to the
+     selector list below (comma-separated). */
+  .style-grid,
+  .styles-grid,
+  .guide-grid,
+  .sg-grid {
+    display: grid;
+    gap: 20px;                         /* a touch more breathing room for bigger cards */
+    grid-template-columns: repeat(5, 1fr) !important;  /* 🖥️ desktop = 5 */
+  }
+
+  /* 💻 Small laptops / large tablets → 4 */
+  @media (max-width: 1200px) {
+    .style-grid, .styles-grid, .guide-grid, .sg-grid {
+      grid-template-columns: repeat(4, 1fr) !important;
+    }
+  }
+
+  /* 📲 Tablets → 3 */
+  @media (max-width: 900px) {
+    .style-grid, .styles-grid, .guide-grid, .sg-grid {
+      grid-template-columns: repeat(3, 1fr) !important;
+    }
+  }
+
+  /* 📱 Mobile → 2 (unchanged look you're happy with) */
+  @media (max-width: 640px) {
+    .style-grid, .styles-grid, .guide-grid, .sg-grid {
+      grid-template-columns: repeat(2, 1fr) !important;
+      gap: 12px;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <header class="site-header scrolled" id="siteHeader">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-logo" id="brandLogo">S</div>
+        <div>
+          <div class="brand-name" id="brandName">Satya Denim</div>
+          <div class="brand-tag" id="brandTag">Custom Denim & Jeans • Men & Women</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a class="nav-link" href="index.html">← Back to Catalog</a>
+        <a class="nav-link" href="size-guide.html">📏 Size Guide</a>
+        <a class="btn-wa js-wa-general" href="#" target="_blank" rel="noopener"><span class="js-wa-icon"></span> <span>Chat</span></a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero hero-sm">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <h1>Style <span>Guide</span></h1>
+      <p>Your one-stop reference for denim <b>colours, washes &amp; combinations</b>. Each look has a code (e.g. <b>#S1</b>) and shows how it's made — note the code you like and mention it when ordering.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Denim Colours, Washes &amp; Combinations</h2>
+        <p>Filter by category, tap any image to zoom, and use the <b>code</b> when ordering.</p>
+      </div>
+
+      <div class="filters" id="catFilters"></div>
+      <div id="styleContent"></div>
+
+      <div class="measure-help" style="margin-top:26px">
+        <h3>🧵 How to use this guide</h3>
+        <p style="color:var(--muted)">This page is a reference only. Pick the <b>code</b> for the look you want (for example <b>#S60</b>), then mention it while ordering a product — or tell us on WhatsApp and we'll tailor it. Each card's <b>“How it's made”</b> line explains the base colour + treatment that creates the look.</p>
+        <div class="measure-cta">
+          <p>Want a custom finish not shown here? We craft made-to-order denim to your request.</p>
+          <a class="btn-wa js-wa-general" href="#" target="_blank" rel="noopener"><span class="js-wa-icon"></span> Ask on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-bottom">© <span id="footYear">2026</span> Satya Denim. All rights reserved. · <a href="index.html">Catalog</a> · <a href="size-guide.html">Size Guide</a></div>
+  </footer>
+
+  <div class="sg-lightbox" id="sgLightbox" aria-hidden="true">
+    <button class="sg-lightbox-close" id="sgClose" aria-label="Close">&times;</button>
+    <figure class="sg-lightbox-fig">
+      <img id="sgLightboxImg" src="" alt="" />
+      <figcaption id="sgLightboxCap"></figcaption>
+    </figure>
+  </div>
+
+  <!-- config first, then the styles data file, then products (optional) -->
+  <script src="config.js"></script>
+  <script src="styles.js"></script>
+  <script src="products.js"></script>
+  <script>
+    (function () {
+      var cfg = (typeof SITE_CONFIG !== "undefined") ? SITE_CONFIG : {};
+      if (cfg.cursor) {
+        var hs = cfg.cursorHotspot || "0 0";
+        document.documentElement.style.setProperty("--cursor", 'url("' + cfg.cursor + '") ' + hs + ", auto");
+        document.documentElement.style.setProperty("--cursor-pointer", 'url("' + cfg.cursor + '") ' + hs + ", pointer");
+      }
+      var brand = cfg.brandName || "Satya Denim";
+      var clean = (cfg.whatsappNumber || "").replace(/\D/g, "");
+      var WA = "https://wa.me/" + clean + "?text=" + encodeURIComponent("Hello " + brand + " 👋, I'd like help choosing a denim style/colour.");
+      var WA_ICON = '<svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:currentColor"><path d="M.06 24l1.68-6.13A11.87 11.87 0 0 1 .16 11.9C.16 5.34 5.5 0 12.06 0a11.82 11.82 0 0 1 8.42 3.49 11.79 11.79 0 0 1 3.48 8.42c0 6.56-5.34 11.9-11.9 11.9a11.9 11.9 0 0 1-5.68-1.45L.06 24zM6.6 20.13c1.68 1 3.28 1.6 5.4 1.6 5.46 0 9.9-4.44 9.9-9.9 0-5.46-4.44-9.9-9.9-9.9S2.1 6.47 2.1 11.93c0 2.24.66 3.92 1.76 5.63l-.99 3.62 3.73-.98z"/></svg>';
+
+      var slot = document.getElementById("brandLogo");
+      if (cfg.logo) slot.innerHTML = '<img src="' + cfg.logo + '" alt="' + brand + '" onerror="this.parentNode.textContent=\'S\'">';
+      document.getElementById("brandName").textContent = brand;
+      document.getElementById("brandTag").textContent = cfg.tagline || "";
+      document.getElementById("footYear").textContent = new Date().getFullYear();
+      Array.prototype.forEach.call(document.querySelectorAll(".js-wa-general"), function (el) { el.href = WA; });
+      Array.prototype.forEach.call(document.querySelectorAll(".js-wa-icon"), function (el) { el.innerHTML = WA_ICON; });
+
+      // Data source priority: styles.js (STYLE_GUIDE) -> config.styleGuide -> tiny demo
+      var list =
+        (typeof STYLE_GUIDE !== "undefined" && STYLE_GUIDE.length) ? STYLE_GUIDE :
+        (cfg.styleGuide && cfg.styleGuide.length) ? cfg.styleGuide :
+        [{ category:"Core Colours", name:"Medium Blue", tint:"#3f6fa1", desc:"Balanced everyday blue.", made:"Standard indigo denim.", image:"images/styles/medium.jpg" }];
+
+      var order = [], groups = {}, counter = 0;
+      list.forEach(function (s) {
+        var cat = s.category || "Denim Styles";
+        if (!groups[cat]) { groups[cat] = []; order.push(cat); }
+        counter += 1;
+        s._code = s.code || ("#S" + counter);
+        groups[cat].push(s);
+      });
+
+      function cardHtml(s) {
+        var tint = s.tint || "#3f6fa1";
+        var img = s.image
+          ? '<img src="' + s.image + '" alt="' + s.name + '" loading="lazy" onerror="this.style.display=\'none\';this.parentNode.classList.add(\'ph\');this.parentNode.style.background=\'' + tint + '\'">'
+          : '';
+        var made = s.made ? '<p class="style-made"><b>How it\'s made:</b> ' + s.made + '</p>' : '';
+        return '' +
+          '<article class="style-card">' +
+            '<div class="style-media" style="background:' + tint + '" data-src="' + (s.image || "") + '" data-code="' + s._code + '" data-name="' + s.name + '">' +
+              img +
+              '<span class="style-code">' + s._code + '</span>' +
+              '<span class="style-zoom" aria-hidden="true">🔍</span>' +
+            '</div>' +
+            '<div class="style-body">' +
+              '<div class="color-head"><span class="color-sq" style="background:' + tint + '"></span><h3 class="style-name">' + s.name + '</h3></div>' +
+              '<p class="style-desc">' + (s.desc || "") + '</p>' +
+              made +
+            '</div>' +
+          '</article>';
+      }
+
+      function renderCards(filterCat) {
+        var cats = filterCat ? [filterCat] : order;
+        var html = cats.map(function (cat) {
+          return '<div class="style-cat" data-cat="' + cat + '">' +
+                   '<h3 class="style-cat-title">' + cat + '</h3>' +
+                   '<div class="style-grid">' + groups[cat].map(cardHtml).join("") + '</div>' +
+                 '</div>';
+        }).join("");
+        document.getElementById("styleContent").innerHTML = html;
+        wireLightbox();
+      }
+
+      var fWrap = document.getElementById("catFilters");
+      var chips = ['<button class="filter-btn active" data-cat="">All</button>']
+        .concat(order.map(function (c) { return '<button class="filter-btn" data-cat="' + c + '">' + c + '</button>'; }));
+      fWrap.innerHTML = chips.join("");
+      fWrap.querySelectorAll(".filter-btn").forEach(function (b) {
+        b.addEventListener("click", function () {
+          fWrap.querySelectorAll(".filter-btn").forEach(function (x) { x.classList.remove("active"); });
+          b.classList.add("active");
+          renderCards(b.dataset.cat || null);
+          window.scrollTo({ top: (document.querySelector('.section-head').offsetTop - 70), behavior: 'smooth' });
+        });
+      });
+
+      var lb = document.getElementById("sgLightbox");
+      var lbImg = document.getElementById("sgLightboxImg");
+      var lbCap = document.getElementById("sgLightboxCap");
+      function openLb(src, code, name) {
+        if (!src) return;
+        lbImg.src = src; lbImg.alt = name || "";
+        lbCap.textContent = (code ? code + " — " : "") + (name || "");
+        lb.classList.add("open"); lb.setAttribute("aria-hidden", "false");
+      }
+      function closeLb() { lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true"); lbImg.src = ""; }
+      function wireLightbox() {
+        Array.prototype.forEach.call(document.querySelectorAll(".style-media"), function (m) {
+          m.addEventListener("click", function () { openLb(m.dataset.src, m.dataset.code, m.dataset.name); });
+        });
+      }
+      document.getElementById("sgClose").addEventListener("click", closeLb);
+      lb.addEventListener("click", function (e) { if (e.target === lb) closeLb(); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeLb(); });
+
+      renderCards(null);
+    })();
+  </script>
+</body>
+</html>

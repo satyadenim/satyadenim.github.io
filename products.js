@@ -1,50 +1,261 @@
 /* =====================================================================
    SATYA DENIM — PRODUCTS / STYLES
+   ---------------------------------------------------------------------
+   ✅ Image paths now point to your REAL photos in  images/content/
+      (front view = main image; back/detail kept in `views` for a
+       future gallery — harmless today).
+   ✅ WASH_SWATCH gives every wash button its colour square.
+      Products have no per-wash photos yet, so clicking a wash applies
+      the CSS colour tint (see WASH_FILTER in app.js). Add an `images{}`
+      map to any product later for true per-wash photos.
    ===================================================================== */
 
-const CATEGORIES = ["Jeans", "Shirts", "Jackets", "Custom Fit"];
+const CATEGORIES = ["Jeans", "Shirts", "Jackets", "Custom Fit", "Collection"];
+
+/* Colour palette for wash squares (hex). Add any new wash names you use. */
+const WASH_SWATCH = {
+  "Dark Wash":   "#26364d",
+  "Medium Wash": "#3f6fa1",
+  "Light Blue":  "#8fb4d6",
+  "Vintage Blue":"#5b86b0",
+  "Raw Blue":    "#20344f",
+  "Black":       "#1a1a1a",
+  "Grey Wash":   "#6b7280",
+  "White":       "#eef1f5",
+  "Any wash — ask us": "#c9a15a",
+
+};
 
 const PRODUCTS = [
-  // JEANS
-  { name: "Classic Straight Jeans", price: 65000, category: "Jeans", gender: "Men",
-    image: "images/sample-1.svg", tag: "Bestseller",
-    washes: ["Dark Wash", "Medium Wash", "Black"], waists: [28,30,32,34,36,38,40], lengths: [30,32,34], allowCustom: true },
-  { name: "Slim Fit Dark Wash", price: 70000, category: "Jeans", gender: "Men",
-    image: "images/sample-2.svg", tag: "New",
-    washes: ["Dark Wash", "Raw Blue", "Black"], waists: [28,30,32,34,36], lengths: [30,32,34], allowCustom: true },
-  { name: "High-Waist Skinny", price: 68000, category: "Jeans", gender: "Women",
-    image: "images/sample-3.svg", tag: "",
-    washes: ["Light Blue", "Medium Wash", "Black"], waists: [24,26,28,30,32], lengths: [30,32], allowCustom: true },
-  { name: "Mom Fit Vintage Blue", price: 72000, category: "Jeans", gender: "Women",
-    image: "images/sample-4.svg", tag: "",
-    washes: ["Vintage Blue", "Light Blue"], waists: [24,26,28,30,32,34], lengths: [30,32], allowCustom: true },
+  // ---------------- Men JEANS ----------------
+  { name: "Classic Straight Jeans", price: 900, category: "Jeans", gender: "Men",
+    image: "images/content/jeans1-front.jpg", tag: "Bestseller",
+    views: { front: "images/content/jeans1-front.jpg", back: "images/content/jeans1-back.jpg", detail: "images/content/jeans1-detail.jpg" },
+    washes: ["Dark Wash", "Medium Wash", "Black", "White", "Raw Blue"], 
+    waists: [28,30,32,34,36,38,40], lengths: [30,32,34,36,38,40], allowCustom: true },
 
-  // SHIRTS
-  { name: "Denim Button-Up Shirt", price: 55000, category: "Shirts", gender: "Men",
-    image: "images/sample-5.svg", tag: "New",
-    washes: ["Medium Wash", "Dark Wash", "Black"], sizes: ["S","M","L","XL","XXL"], allowCustom: true },
-  { name: "Washed Casual Shirt", price: 50000, category: "Shirts", gender: "Men",
-    image: "images/sample-6.svg", tag: "",
-    washes: ["Light Blue", "Grey Wash"], sizes: ["S","M","L","XL","XXL"], allowCustom: true },
-  { name: "Fitted Denim Shirt", price: 52000, category: "Shirts", gender: "Women",
-    image: "images/sample-7.svg", tag: "",
+  { name: "Classic Baggy Jeans", price: 1050, category: "Jeans", gender: "Men",
+    image: "images/content/jeans1-front.jpg", tag: "Bestseller",
+    views: { front: "images/content/jeans1-front.jpg", back: "images/content/jeans1-back.jpg", detail: "images/content/jeans1-detail.jpg" },
+    washes: ["Dark Wash", "Medium Wash", "Black", "White", "Raw Blue"], 
+    waists: [28,30,32,34,36,38,40], lengths: [30,32,34,36,38,40], allowCustom: true }, 
+    
+  { name: "Flared Jeans", price: 1050, category: "Jeans", gender: "Men",
+    image: "images/content/jeans1-front.jpg", tag: "Bestseller",
+    views: { front: "images/content/jeans1-front.jpg", back: "images/content/jeans1-back.jpg", detail: "images/content/jeans1-detail.jpg" },
+    washes: ["Dark Wash", "Medium Wash", "Black", "White", "Raw Blue"], 
+    waists: [28,30,32,34,36,38,40], lengths: [30,32,34,36,38,40], allowCustom: true },
+    
+  { name: "High Waist Jeans", price: 1050, category: "Jeans", gender: "Men",
+    image: "images/content/jeans1-front.jpg", tag: "Bestseller",
+    views: { front: "images/content/jeans1-front.jpg", back: "images/content/jeans1-back.jpg", detail: "images/content/jeans1-detail.jpg" },
+    washes: ["Dark Wash", "Medium Wash", "Black", "White", "Raw Blue"], 
+    waists: [28,30,32,34,36,38,40], lengths: [30,32,34,36,38,40], allowCustom: true },      
+  
+  { name: "Classic BootCut Jeans", price: 650, category: "Jeans", gender: "Men",
+    image: "images/content/jeans1-front.jpg", tag: "Bestseller",
+    views: { front: "images/content/jeans1-front.jpg", back: "images/content/jeans1-back.jpg", detail: "images/content/jeans1-detail.jpg" },
+    washes: ["Dark Wash", "Medium Wash", "Black", "White", "Raw Blue"], 
+    waists: [28,30,32,34,36,38,40], lengths: [30,32,34,36,38,40], allowCustom: true },
+
+  { name: "Washed Jeans", price: 1100, category: "Jeans", gender: "Men",
+    image: "images/content/jeans2-front.jpg", tag: "Bestseller",
+    views: { front: "images/content/jeans2-front.jpg", back: "images/content/jeans2-back.jpg", detail: "images/content/jeans2-detail.jpg" },
+    washes: ["Dark Wash", "Medium Wash", "Black", "White", "Raw Blue"], 
+    waists: [28,30,32,34,36,38,40], lengths: [30,32,34,36,38,40], allowCustom: true }, 
+
+  { name: "Classic Slim Fit Jeans", price: 950, category: "Jeans", gender: "Men",
+    image: "images/content/jeans2-front.jpg", tag: "Bestseller",
+    views: { front: "images/content/jeans2-front.jpg", back: "images/content/jeans2-back.jpg", detail: "images/content/jeans2-detail.jpg" },
+    washes: ["Dark Wash", "Medium Wash", "Black", "White", "Raw Blue"], 
+    waists: [28,30,32,34,36,38,40], lengths: [30,32,34,36,38,40], allowCustom: true },  
+
+  { name: "Classic Cargo Jeans", price: 1250, category: "Jeans", gender: "Men",
+    image: "images/content/jeans2-front.jpg", tag: "Bestseller",
+    views: { front: "images/content/jeans2-front.jpg", back: "images/content/jeans2-back.jpg", detail: "images/content/jeans2-detail.jpg" },
+    washes: ["Dark Wash", "Medium Wash", "Black", "White", "Raw Blue"], 
+    waists: [28,30,32,34,36,38,40], lengths: [30,32,34,36,38,40], allowCustom: true },  
+
+  { name: "Tone Jeans", price: 750, category: "Jeans", gender: "Men",
+    image: "images/content/jeans2-front.jpg", tag: "Bestseller",
+    views: { front: "images/content/jeans2-front.jpg", back: "images/content/jeans2-back.jpg", detail: "images/content/jeans2-detail.jpg" },
+    washes: ["Dark Wash", "Medium Wash", "Black", "White", "Raw Blue"], 
+    waists: [28,30,32,34,36,38,40], lengths: [30,32,34,36,38,40], allowCustom: true },
+  
+  { name: "Washed Cotton Casual Trouser", price: 750, category: "Jeans", gender: "Men",
+    image: "images/content/jeans2-front.jpg", tag: "Bestseller",
+    views: { front: "images/content/jeans2-front.jpg", back: "images/content/jeans2-back.jpg", detail: "images/content/jeans2-detail.jpg" },
+    washes: ["Dark Wash", "Medium Wash", "Black", "White", "Raw Blue"], 
+    waists: [28,30,32,34,36,38,40], lengths: [30,32,34,36,38,40], allowCustom: true },  
+
+  // ---------------- Woman JEANS ----------------
+  { name: "Skinny Jeans", price: 999, category: "Jeans", gender: "Women",
+    image: "images/content/skinny-front.jpg", tag: "New",
+    views: { front: "images/content/skinny-front.jpg", back: "images/content/skinny-back.jpg", detail: "images/content/skinny-detail.jpg" },
+    washes: ["Dark Wash", "Medium Wash", "Black", "White", "Raw Blue"],
+    waists: [28,30,32,34,36,38,40], lengths: [30,32,34,36,38,40], allowCustom: true },
+
+  { name: "Slim Fit Jeans", price: 999, category: "Jeans", gender: "Women",
+    image: "images/content/skinny-front.jpg", tag: "New",
+    views: { front: "images/content/skinny-front.jpg", back: "images/content/skinny-back.jpg", detail: "images/content/skinny-detail.jpg" },
+    washes: ["Dark Wash", "Medium Wash", "Black", "White", "Raw Blue"],
+    waists: [28,30,32,34,36,38,40], lengths: [30,32,34,36,38,40], allowCustom: true },
+
+  { name: "Straight Jeans", price: 999, category: "Jeans", gender: "Women",
+    image: "images/content/skinny-front.jpg", tag: "New",
+    views: { front: "images/content/skinny-front.jpg", back: "images/content/skinny-back.jpg", detail: "images/content/skinny-detail.jpg" },
+    washes: ["Dark Wash", "Medium Wash", "Black", "White", "Raw Blue"],
+    waists: [28,30,32,34,36,38,40], lengths: [30,32,34,36,38,40], allowCustom: true },
+
+  { name: "Patched Jeans", price: 999, category: "Jeans", gender: "Women",
+    image: "images/content/skinny-front.jpg", tag: "New",
+    views: { front: "images/content/skinny-front.jpg", back: "images/content/skinny-back.jpg", detail: "images/content/skinny-detail.jpg" },
+    washes: ["Dark Wash", "Medium Wash", "Black", "White", "Raw Blue"],
+    waists: [28,30,32,34,36,38,40], lengths: [30,32,34,36,38,40], allowCustom: true },  
+    
+  { name: "Ruffle Jeans", price: 999, category: "Jeans", gender: "Women",
+    image: "images/content/skinny-front.jpg", tag: "New",
+    views: { front: "images/content/skinny-front.jpg", back: "images/content/skinny-back.jpg", detail: "images/content/skinny-detail.jpg" },
+    washes: ["Dark Wash", "Medium Wash", "Black", "White", "Raw Blue"],
+    waists: [28,30,32,34,36,38,40], lengths: [30,32,34,36,38,40], allowCustom: true },
+    
+  { name: "Boyfriend/Blogged Jeans", price: 999, category: "Jeans", gender: "Women",
+    image: "images/content/skinny-front.jpg", tag: "New",
+    views: { front: "images/content/skinny-front.jpg", back: "images/content/skinny-back.jpg", detail: "images/content/skinny-detail.jpg" },
+    washes: ["Dark Wash", "Medium Wash", "Black", "White", "Raw Blue"],
+    waists: [28,30,32,34,36,38,40], lengths: [30,32,34,36,38,40], allowCustom: true },    
+    
+  { name: "Baggy Jeans", price: 999, category: "Jeans", gender: "Women",
+    image: "images/content/skinny-front.jpg", tag: "New",
+    views: { front: "images/content/skinny-front.jpg", back: "images/content/skinny-back.jpg", detail: "images/content/skinny-detail.jpg" },
+    washes: ["Dark Wash", "Medium Wash", "Black", "White", "Raw Blue"],
+    waists: [28,30,32,34,36,38,40], lengths: [30,32,34,36,38,40], allowCustom: true }, 
+    
+  { name: "Wide Leg Jeans", price: 999, category: "Jeans", gender: "Women",
+    image: "images/content/skinny-front.jpg", tag: "New",
+    views: { front: "images/content/skinny-front.jpg", back: "images/content/skinny-back.jpg", detail: "images/content/skinny-detail.jpg" },
+    washes: ["Dark Wash", "Medium Wash", "Black", "White", "Raw Blue"],
+    waists: [28,30,32,34,36,38,40], lengths: [30,32,34,36,38,40], allowCustom: true },
+    
+  { name: "Flared Jeans", price: 999, category: "Jeans", gender: "Women",
+    image: "images/content/skinny-front.jpg", tag: "New",
+    views: { front: "images/content/skinny-front.jpg", back: "images/content/skinny-back.jpg", detail: "images/content/skinny-detail.jpg" },
+    washes: ["Dark Wash", "Medium Wash", "Black", "White", "Raw Blue"],
+    waists: [28,30,32,34,36,38,40], lengths: [30,32,34,36,38,40], allowCustom: true },
+    
+  { name: "BootCut Jeans", price: 999, category: "Jeans", gender: "Women",
+    image: "images/content/skinny-front.jpg", tag: "New",
+    views: { front: "images/content/skinny-front.jpg", back: "images/content/skinny-back.jpg", detail: "images/content/skinny-detail.jpg" },
+    washes: ["Dark Wash", "Medium Wash", "Black", "White", "Raw Blue"],
+    waists: [28,30,32,34,36,38,40], lengths: [30,32,34,36,38,40], allowCustom: true },    
+
+  { name: "Balloon Jeans", price: 999, category: "Jeans", gender: "Women",
+    image: "images/content/skinny-front.jpg", tag: "New",
+    views: { front: "images/content/skinny-front.jpg", back: "images/content/skinny-back.jpg", detail: "images/content/skinny-detail.jpg" },
+    washes: ["Dark Wash", "Medium Wash", "Black", "White", "Raw Blue"],
+    waists: [28,30,32,34,36,38,40], lengths: [30,32,34,36,38,40], allowCustom: true },
+
+  { name: "Bell Bottom Jeans", price: 999, category: "Jeans", gender: "Women",
+    image: "images/content/skinny-front.jpg", tag: "New",
+    views: { front: "images/content/skinny-front.jpg", back: "images/content/skinny-back.jpg", detail: "images/content/skinny-detail.jpg" },
+    washes: ["Dark Wash", "Medium Wash", "Black", "White", "Raw Blue"],
+    waists: [28,30,32,34,36,38,40], lengths: [30,32,34,36,38,40], allowCustom: true },    
+
+  { name: "Mom Fit / High Waist Jeans", price: 999, category: "Jeans", gender: "Women",
+    image: "images/content/mom-front.jpg", tag: "",
+    views: { front: "images/content/mom-front.jpg", back: "images/content/mom-back.jpg", detail: "images/content/mom-detail.jpg" },
+    washes: ["Dark Wash", "Medium Wash", "Black", "White", "Raw Blue"],
+    waists: [28,30,32,34,36,38,40], lengths: [30,32,34,36,38,40], allowCustom: true },
+
+  { name: "Low Waist Jeans", price: 999, category: "Jeans", gender: "Women",
+    image: "images/content/mom-front.jpg", tag: "",
+    views: { front: "images/content/mom-front.jpg", back: "images/content/mom-back.jpg", detail: "images/content/mom-detail.jpg" },
+    washes: ["Dark Wash", "Medium Wash", "Black", "White", "Raw Blue"],
+    waists: [28,30,32,34,36,38,40], lengths: [30,32,34,36,38,40], allowCustom: true },    
+  
+  { name: "Washed Cotton Casual Trouser", price: 850, category: "Jeans", gender: "Women",
+    image: "images/content/jeans2-front.jpg", tag: "Bestseller",
+    views: { front: "images/content/jeans2-front.jpg", back: "images/content/jeans2-back.jpg", detail: "images/content/jeans2-detail.jpg" },
+    washes: ["Dark Wash", "Medium Wash", "Black", "White", "Raw Blue"], 
+    waists: [28,30,32,34,36,38,40], lengths: [30,32,34,36,38,40], allowCustom: true },
+    
+  { name: "Classic Cargo Jeans", price: 1250, category: "Jeans", gender: "Women",
+    image: "images/content/jeans2-front.jpg", tag: "Bestseller",
+    views: { front: "images/content/jeans2-front.jpg", back: "images/content/jeans2-back.jpg", detail: "images/content/jeans2-detail.jpg" },
+    washes: ["Dark Wash", "Medium Wash", "Black", "White", "Raw Blue"], 
+    waists: [28,30,32,34,36,38,40], lengths: [30,32,34,36,38,40], allowCustom: true },    
+
+  // ---------------- Men SHIRTS ----------------
+  { name: "Denim Button-Up Shirt", price: 950, category: "Shirts", gender: "Men",
+    image: "images/content/shirt1-front.jpg", tag: "New",
+    views: { front: "images/content/shirt1-front.jpg", back: "images/content/shirt1-back.jpg", detail: "images/content/shirt1-detail.jpg" },
+    washes: ["Medium Wash", "Dark Wash", "Black"], 
+    sizes: ["S","M","L","XL","XXL"], allowCustom: true },
+
+  { name: "Washed Cotton Casual Shirt", price: 850, category: "Shirts", gender: "Men",
+    image: "images/content/washedshirt-front.jpg", tag: "",
+    views: { front: "images/content/washedshirt-front.jpg", back: "images/content/washedshirt-back.jpg", detail: "images/content/washedshirt-detail.jpg" },
+    washes: ["Light Blue", "Grey Wash"], 
+    sizes: ["S","M","L","XL","XXL"], allowCustom: true },
+
+  // ---------------- Woman SHIRTS ----------------    
+  { name: "Fitted Denim Shirt", price: 950, category: "Shirts", gender: "Women",
+    image: "images/content/fittedshirt-front.jpg", tag: "",
+    views: { front: "images/content/fittedshirt-front.jpg", back: "images/content/fittedshirt-back.jpg", detail: "images/content/fittedshirt-detail.jpg" },
     washes: ["Light Blue", "Medium Wash", "White"], sizes: ["XS","S","M","L","XL"], allowCustom: true },
+  
+  { name: "Washed Cotton Casual Shirt", price: 850, category: "Shirts", gender: "Women",
+    image: "images/content/washedshirt-front.jpg", tag: "",
+    views: { front: "images/content/washedshirt-front.jpg", back: "images/content/washedshirt-back.jpg", detail: "images/content/washedshirt-detail.jpg" },
+    washes: ["Light Blue", "Grey Wash"], sizes: ["S","M","L","XL","XXL"], allowCustom: true },
 
-  // JACKETS
-  { name: "Denim Trucker Jacket", price: 95000, category: "Jackets", gender: "Men",
-    image: "images/sample-8.svg", tag: "",
-    washes: ["Medium Wash", "Dark Wash", "Black"], sizes: ["S","M","L","XL","XXL"], allowCustom: true },
-  { name: "Oversized Denim Jacket", price: 110000, category: "Jackets", gender: "Women",
-    image: "images/sample-9.svg", tag: "Bestseller",
+  // ---------------- Men JACKETS ----------------
+  { name: "Denim Trucker Jacket", price: 1350, category: "Jackets", gender: "Men",
+    image: "images/content/trucker-front.jpg", tag: "New",
+    views: { front: "images/content/trucker-front.jpg", back: "images/content/trucker-back.jpg", detail: "images/content/trucker-detail.jpg" },
+    washes: ["Medium Wash", "Dark Wash", "Black"], 
+    sizes: ["S","M","L","XL","XXL"], allowCustom: true },
+
+    // ---------------- Woman JACKETS ----------------
+  { name: "Oversized Denim Jacket", price: 1350, category: "Jackets", gender: "Women",
+    image: "images/content/jacket2-front.jpg", tag: "Bestseller",
+    views: { front: "images/content/jacket2-front.jpg", back: "images/content/jacket2-back.jpg", detail: "images/content/jacket2-detail.jpg" },
     washes: ["Light Blue", "Vintage Blue"], sizes: ["S","M","L","XL"], allowCustom: true },
 
-  // CUSTOM FIT
-  { name: "Tailored-to-Measure Jeans", price: 85000, category: "Custom Fit", gender: "Men",
-    image: "images/sample-10.svg", tag: "Made to Order",
+  // ---------------- CUSTOM FIT ----------------
+  { name: "Custom Fit Jeans", price: 1100, category: "Custom Fit", gender: "Men",
+    image: "images/content/tailored-front.jpg",
+    views: { front: "images/content/tailored-front.jpg", back: "images/content/tailored-back.jpg", detail: "images/content/tailored-detail.jpg" },
+    tag: "Made to Order",
     washes: ["Dark Wash", "Medium Wash", "Raw Blue", "Black"], allowCustom: true },
-  { name: "Custom Fitted Shirt", price: 60000, category: "Custom Fit", gender: "Women",
-    image: "images/sample-11.svg", tag: "Made to Order",
+
+  { name: "Custom Fit Shirt", price: 900, category: "Custom Fit", gender: "Men",
+    image: "images/content/tailored-front.jpg",
+    views: { front: "images/content/tailored-front.jpg", back: "images/content/tailored-back.jpg", detail: "images/content/tailored-detail.jpg" },
+    tag: "Made to Order",
+    washes: ["Dark Wash", "Medium Wash", "Raw Blue", "Black"], allowCustom: true },
+    
+  { name: "Custom Fit Jeans", price: 1100, category: "Custom Fit", gender: "Women",
+    image: "images/content/tailored-front.jpg",
+    views: { front: "images/content/tailored-front.jpg", back: "images/content/tailored-back.jpg", detail: "images/content/tailored-detail.jpg" },
+    tag: "Made to Order",
+    washes: ["Dark Wash", "Medium Wash", "Raw Blue", "Black"], allowCustom: true },    
+
+  { name: "Custom Fit Shirt", price: 600, category: "Custom Fit", gender: "Women",
+    image: "images/content/customshirt-front.jpg", tag: "Made to Order",
+    views: { front: "images/content/customshirt-front.jpg", back: "images/content/customshirt-back.jpg", detail: "images/content/customshirt-detail.jpg" },
     washes: ["Any wash — ask us"], allowCustom: true },
+  
+  // ---------------- COLLECTION ----------------
+  { name: "Hustler Jeans", price: 1000, category: "Collection", gender: "Men",
+    image: "images/content/coll-j1-front.jpg", tag: "On-Demand",
+    views: { front: "images/content/coll-j1-front.jpg", back: "images/content/coll-j1-back.jpg", detail: "images/content/coll-j1-detail.jpg" },
+    washes: ["Any wash — ask us"], allowCustom: true },
+
+  { name: "Customized-DShirt", price: 800, category: "Collection", gender: "Men",
+    image: "images/content/coll-s1-front.jpg", tag: "On-Demand",
+    views: { front: "images/content/coll-s1-front.jpg", back: "images/content/coll-s1-back.jpg", detail: "images/content/coll-s1-detail.jpg" },
+    washes: ["Any wash — ask us"], allowCustom: true },  
 ];
 
 /* ---- SIZE GUIDE (used by size-guide.html), inches ---- */
