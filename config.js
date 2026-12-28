@@ -40,7 +40,7 @@ const SITE_CONFIG = {
 
   /* ---------- Assets ---------- */
   logo: "images/logo.png",
-  cursor: "images/scissors-cursor1.png",
+  cursor: "images/scissors-cursor-32.png",
   cursorHotspot: "4 4",
 
   /* ---------- Contact ---------- */
@@ -56,7 +56,7 @@ const SITE_CONFIG = {
   // FULL EMBED url → used by the footer mini-map <iframe>.
   // Get it from: Google Maps → Share → "Embed a map" → copy ONLY the src="..." value.
   // NOTE: the short maps.app.goo.gl link will NOT load in an iframe — you need this embed url.
-  mapEmbed: "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d784.4560417502616!2d72.91815!3d19.0513514!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c740a1cc984f%3A0x1170735f9c3184f8!2sSatya%20Denim!5e1!3m2!1sen!2sug!4v1787558125211!5m2!1sen!2sug",
+  mapEmbed: "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d784.4560417502616!2d72.91815!3d19.0513514!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c740a1cc984f%3A0x1170735f9c3184f8!2sSatya%20Denim!5e1!3m2!1sen!2sin!4v1787558125211!5m2!1sen!2sin",
 
   /* ---------- Socials (leave "" to auto-hide an icon) ---------- */
   socials: {

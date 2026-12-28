@@ -247,15 +247,16 @@ const PRODUCTS = [
     washes: ["Any wash — ask us"], allowCustom: true },
   
   // ---------------- COLLECTION ----------------
+  // Replace with dedicated coll-j1-*.jpg / coll-s1-*.jpg photos when uploaded.
   { name: "Hustler Jeans", price: 1000, category: "Collection", gender: "Men",
-    image: "images/content/coll-j1-front.jpg", tag: "On-Demand",
-    views: { front: "images/content/coll-j1-front.jpg", back: "images/content/coll-j1-back.jpg", detail: "images/content/coll-j1-detail.jpg" },
+    image: "images/content/jeans2-front.jpg", tag: "On-Demand",
+    views: { front: "images/content/jeans2-front.jpg", back: "images/content/jeans2-back.jpg", detail: "images/content/jeans2-detail.jpg" },
     washes: ["Any wash — ask us"], allowCustom: true },
 
   { name: "Customized-DShirt", price: 800, category: "Collection", gender: "Men",
-    image: "images/content/coll-s1-front.jpg", tag: "On-Demand",
-    views: { front: "images/content/coll-s1-front.jpg", back: "images/content/coll-s1-back.jpg", detail: "images/content/coll-s1-detail.jpg" },
-    washes: ["Any wash — ask us"], allowCustom: true },  
+    image: "images/content/customshirt-front.jpg", tag: "On-Demand",
+    views: { front: "images/content/customshirt-front.jpg", back: "images/content/customshirt-back.jpg", detail: "images/content/customshirt-detail.jpg" },
+    washes: ["Any wash — ask us"], allowCustom: true },
 ];
 
 /* ---- SIZE GUIDE (used by size-guide.html), inches ---- */

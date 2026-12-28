@@ -3,43 +3,59 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Satya Denim — Size Guide for Men & Women. Jeans and tops measurements." />
+  <meta name="description" content="Satya Denim — Size Guide for Men & Women. Jeans and tops measurements in inches." />
   <title>Size Guide — Satya Denim</title>
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg" />
+  <link rel="apple-touch-icon" href="images/logo.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Size Guide — Satya Denim" />
+  <meta property="og:description" content="Find your exact fit for men's and women's jeans, shirts & jackets." />
+  <meta property="og:image" content="https://satyadenim.github.io/images/hero/og-cover.jpg" />
+  <meta name="theme-color" content="#14283f" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,500;1,6..96,600&display=swap" rel="stylesheet" />
 </head>
 <body>
 
   <header class="site-header scrolled" id="siteHeader">
     <div class="container header-inner">
-      <div class="brand">
+      <a class="brand" href="index.html" aria-label="Satya Denim home">
         <div class="brand-logo" id="brandLogo">S</div>
         <div>
           <div class="brand-name" id="brandName">Satya Denim</div>
-          <div class="brand-tag" id="brandTag">Custom Denim & Jeans • Men & Women</div>
+          <div class="brand-tag" id="brandTag">Custom Denim &amp; Jeans • Men &amp; Women</div>
         </div>
-      </div>
+      </a>
       <div class="header-actions">
-        <a class="nav-link" href="index.html">← Back to Catalog</a>
+        <a class="nav-link" href="index.html">
+          <span class="nav-label-full">← Back to Catalog</span>
+          <span class="nav-label-short">← Catalog</span>
+        </a>
+        <a class="nav-link" href="style-guide.html">
+          <span class="nav-label-full">🧵 Style Guide</span>
+          <span class="nav-label-short">🧵 Style</span>
+        </a>
         <nav class="social-top" id="socialTop" aria-label="Social links"></nav>
-        <a class="btn-wa js-wa-general" href="#" target="_blank" rel="noopener"><span class="js-wa-icon"></span> <span>Chat</span></a>
+        <a class="btn-wa js-wa-general" href="#" target="_blank" rel="noopener noreferrer"><span class="js-wa-icon"></span> <span>Chat</span></a>
       </div>
     </div>
   </header>
 
   <section class="hero hero-sm">
-    <div class="denim-anim" aria-hidden="true"></div>
     <div class="hero-overlay"></div>
     <div class="container hero-content">
-      <h1>Size <span>Guide</span></h1>
+      <h1 class="hero-bodoni">Size <span>Guide</span></h1>
       <p>Find your fit for jeans and tops. All measurements in inches. Prefer an exact fit? We do <b>custom tailoring</b> — just tell us on WhatsApp.</p>
     </div>
   </section>
 
   <section class="section">
     <div class="container container-narrow">
-      <div class="tabs" id="genderTabs">
-        <button class="tab active" data-gender="Men">👖 Men</button>
-        <button class="tab" data-gender="Women">👗 Women</button>
+      <div class="tabs" id="genderTabs" role="tablist" aria-label="Gender size chart">
+        <button type="button" class="tab active" data-gender="Men" role="tab" aria-selected="true">👖 Men</button>
+        <button type="button" class="tab" data-gender="Women" role="tab" aria-selected="false">👗 Women</button>
       </div>
       <div id="guideContent"></div>
 
@@ -53,92 +69,98 @@
           <li><b>Shoulder:</b> Across the back, seam to seam.</li>
         </ul>
         <div class="measure-cta">
-          <p>Between two sizes, or want it perfect? Choose <b>Custom measurements</b> on any style, or message us directly.</p>
-          <a class="btn-wa js-wa-general" href="#" target="_blank" rel="noopener"><span class="js-wa-icon"></span> Ask on WhatsApp</a>
+          <p>Between two sizes, or want it perfect? Choose <b>Custom Fit</b> on any style, or message us directly.</p>
+          <a class="btn-wa js-wa-general" href="#" target="_blank" rel="noopener noreferrer"><span class="js-wa-icon"></span> Ask on WhatsApp</a>
         </div>
       </div>
     </div>
   </section>
 
-  <footer class="footer">
+  <footer class="site-footer">
     <div class="container footer-grid">
-      <div>
-        <h3>Satya Denim</h3>
-        <p>Quality custom denim & jeans for men & women, tailored to your perfect fit.</p>
+      <div class="col">
+        <div class="brand-name" id="footBrand"></div>
+        <p class="footer-tag" id="footTagline"></p>
+        <h3 class="mt" id="footProp"></h3>
       </div>
-      <div>
+
+      <div class="col">
+        <h3>Contact us</h3>
+        <div class="fitem"><span class="ic" aria-hidden="true">📞</span><a id="footPhone" href="#"></a></div>
+        <div class="fitem"><span class="ic" aria-hidden="true">📍</span><div id="footLocation"></div></div>
+        <div class="fitem"><span class="ic" aria-hidden="true">🕒</span><span id="footHours"></span></div>
+        <a class="dir-btn" id="footDir" href="#" target="_blank" rel="noopener noreferrer">🧭 Get Directions</a>
+      </div>
+
+      <div class="col">
+        <h3>Find us</h3>
+        <div class="map-wrap">
+          <iframe id="footMap" title="Satya Denim location map" src="" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+      </div>
+
+      <div class="col">
         <h3>Links</h3>
-        <div class="footer-row">🧵 <a href="index.html">Back to Catalog</a></div>
-        <div class="footer-row">💬 <a class="js-wa-general" href="#" target="_blank" rel="noopener">WhatsApp us</a></div>
-        <div class="footer-follow">Follow us</div>
-        <div class="footer-socials" id="footSocials"></div>
+        <div class="footer-actions">
+          <a class="nav-link" href="index.html">← Back to Catalog</a>
+          <a class="nav-link" href="style-guide.html">🧵 Style Guide</a>
+        </div>
+        <h3 class="mt">Follow us</h3>
+        <nav class="socials" id="footSocials" aria-label="Social links"></nav>
       </div>
     </div>
-    <div class="container footer-bottom">© <span id="footYear">2026</span> Satya Denim. All rights reserved.</div>
+
+    <div class="container footer-bottom">
+      <span class="copy">© <span id="footYear">2026</span> <span id="footBrandBottom">Satya Denim</span>. All rights reserved.</span>
+      <span class="footer-credit">
+        Designed by <span id="footCreditName">Krishna Andhe</span>
+        <a id="footCreditLink" href="#" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="currentColor">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+          </svg>
+          <span>Link</span>
+        </a>
+      </span>
+    </div>
   </footer>
 
   <script src="config.js"></script>
+  <script src="shared.js"></script>
   <script src="products.js"></script>
   <script>
     (function () {
       var cfg = SITE_CONFIG;
-      if (cfg.cursor) {
-        var hs = cfg.cursorHotspot || "0 0";
-        document.documentElement.style.setProperty("--cursor", 'url("' + cfg.cursor + '") ' + hs + ", auto");
-        document.documentElement.style.setProperty("--cursor-pointer", 'url("' + cfg.cursor + '") ' + hs + ", pointer");
-      }
-      var clean = cfg.whatsappNumber.replace(/\D/g, "");
-      var WA = "https://wa.me/" + clean + "?text=" + encodeURIComponent("Hello " + cfg.brandName + " 👋, I need help choosing my size.");
-      var WA_ICON = '<svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:currentColor"><path d="M.06 24l1.68-6.13A11.87 11.87 0 0 1 .16 11.9C.16 5.34 5.5 0 12.06 0a11.82 11.82 0 0 1 8.42 3.49 11.79 11.79 0 0 1 3.48 8.42c0 6.56-5.34 11.9-11.9 11.9a11.9 11.9 0 0 1-5.68-1.45L.06 24zM6.6 20.13c1.68 1 3.28 1.6 5.4 1.6 5.46 0 9.9-4.44 9.9-9.9 0-5.46-4.44-9.9-9.9-9.9S2.1 6.47 2.1 11.93c0 2.24.66 3.92 1.76 5.63l-.99 3.62 3.73-.98z"/></svg>';
-      var SOCIAL_ICONS = {
-        whatsapp: WA_ICON,
-        instagram: '<svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.86s0 3.6-.07 4.86c-.05 1.17-.25 1.8-.41 2.23a3.7 3.7 0 0 1-.9 1.38 3.7 3.7 0 0 1-1.38.9c-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.9.07s-3.63 0-4.9-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.86c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.15 0-3.52.01-4.76.07-.9.04-1.38.19-1.7.32-.43.16-.73.36-1.05.68-.32.32-.52.62-.68 1.05-.13.32-.28.8-.32 1.7-.06 1.24-.07 1.6-.07 4.76s.01 3.52.07 4.76c.04.9.19 1.38.32 1.7.16.43.36.73.68 1.05.32.32.62.52 1.05.68.32.13.8.28 1.7.32 1.24.06 1.6.07 4.76.07s3.52-.01 4.76-.07c.9-.04 1.38-.19 1.7-.32.43-.16.73-.36 1.05-.68.32-.32.52-.62.68-1.05.13-.32.28-.8.32-1.7.06-1.24.07-1.6.07-4.76s-.01-3.52-.07-4.76c-.04-.9-.19-1.38-.32-1.7a2.8 2.8 0 0 0-.68-1.05 2.8 2.8 0 0 0-1.05-.68c-.32-.13-.8-.28-1.7-.32C15.52 4.01 15.15 4 12 4zm0 3.06A4.94 4.94 0 1 1 12 17a4.94 4.94 0 0 1 0-9.88zm0 1.8a3.14 3.14 0 1 0 0 6.28 3.14 3.14 0 0 0 0-6.28zM17.64 6.4a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3z"/></svg>',
-        facebook: '<svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>',
-        tiktok: '<svg viewBox="0 0 24 24"><path d="M16.6 5.82a4.28 4.28 0 0 1-1.05-2.82h-3.1v12.4a2.53 2.53 0 1 1-2.53-2.53c.26 0 .5.04.74.11V9.8a5.7 5.7 0 0 0-.74-.05 5.66 5.66 0 1 0 5.66 5.66V9.01a7.35 7.35 0 0 0 4.3 1.38V7.28a4.28 4.28 0 0 1-3.28-1.46z"/></svg>',
-        youtube: '<svg viewBox="0 0 24 24"><path d="M23.5 6.5a3 3 0 0 0-2.12-2.12C19.5 3.9 12 3.9 12 3.9s-7.5 0-9.38.48A3 3 0 0 0 .5 6.5C0 8.38 0 12 0 12s0 3.62.5 5.5a3 3 0 0 0 2.12 2.12C4.5 20.1 12 20.1 12 20.1s7.5 0 9.38-.48a3 3 0 0 0 2.12-2.12C24 15.62 24 12 24 12s0-3.62-.5-5.5zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>',
-        twitter: '<svg viewBox="0 0 24 24"><path d="M18.9 2.5h3.3l-7.2 8.24L23.5 21.5h-6.6l-5.18-6.77-5.92 6.77H2.5l7.7-8.8L2 2.5h6.77l4.68 6.19L18.9 2.5zm-1.16 17h1.83L7.34 4.4H5.38l12.36 15.1z"/></svg>'
-      };
-      function renderSocials(el) {
-        if (!el || !cfg.socials) return;
-        var order = ["whatsapp","instagram","facebook","tiktok","youtube","twitter"];
-        var labels = { whatsapp:"WhatsApp", instagram:"Instagram", facebook:"Facebook", tiktok:"TikTok", youtube:"YouTube", twitter:"X" };
-        var html = "";
-        order.forEach(function (key) {
-          var url = cfg.socials[key] || "";
-          if (!url) return;
-          html += '<a class="social-icon social-' + key + '" href="' + url + '" target="_blank" rel="noopener" aria-label="' + labels[key] + '" title="' + labels[key] + '">' + SOCIAL_ICONS[key] + '</a>';
-        });
-        el.innerHTML = html;
-      }
-
-      var slot = document.getElementById("brandLogo");
-      if (cfg.logo) slot.innerHTML = '<img src="' + cfg.logo + '" alt="' + cfg.brandName + '" onerror="this.parentNode.textContent=\'S\'">';
-      document.getElementById("brandName").textContent = cfg.brandName;
-      document.getElementById("brandTag").textContent = cfg.tagline;
-      document.getElementById("footYear").textContent = new Date().getFullYear();
-      Array.prototype.forEach.call(document.querySelectorAll(".js-wa-general"), function (el) { el.href = WA; });
-      Array.prototype.forEach.call(document.querySelectorAll(".js-wa-icon"), function (el) { el.innerHTML = WA_ICON; });
-      renderSocials(document.getElementById("socialTop"));
-      renderSocials(document.getElementById("footSocials"));
+      sdApplySharedChrome(cfg, {
+        waMessage: "Hello " + cfg.brandName + " 👋, I need help choosing my size."
+      });
 
       function table(section) {
-        var t = '<table class="size-table"><thead><tr>';
-        section.cols.forEach(function (c) { t += "<th>" + c + "</th>"; });
+        var t = '<div class="table-scroll"><table class="size-table"><thead><tr>';
+        section.cols.forEach(function (c) { t += "<th>" + sdEsc(c) + "</th>"; });
         t += "</tr></thead><tbody>";
-        section.rows.forEach(function (r) { t += "<tr>" + r.map(function (v, i) { return (i === 0 ? "<th>" + v + "</th>" : "<td>" + v + "</td>"); }).join("") + "</tr>"; });
-        return t + "</tbody></table>";
+        section.rows.forEach(function (r) {
+          t += "<tr>" + r.map(function (v, i) {
+            return i === 0 ? "<th>" + sdEsc(v) + "</th>" : "<td>" + sdEsc(v) + "</td>";
+          }).join("") + "</tr>";
+        });
+        return t + "</tbody></table></div>";
       }
       function render(gender) {
         var g = SIZE_GUIDE[gender];
         document.getElementById("guideContent").innerHTML =
-          '<div class="guide-section"><h2>' + gender + " · Jeans</h2>" + table(g.jeans) + "</div>" +
-          '<div class="guide-section"><h2>' + gender + " · Shirts & Tops</h2>" + table(g.tops) + "</div>";
+          '<div class="guide-section"><h2>' + sdEsc(gender) + " · Jeans</h2>" + table(g.jeans) + "</div>" +
+          '<div class="guide-section"><h2>' + sdEsc(gender) + " · Shirts &amp; Tops</h2>" + table(g.tops) + "</div>";
       }
       render("Men");
-      Array.prototype.forEach.call(document.querySelectorAll("#genderTabs .tab"), function (btn) {
+      document.querySelectorAll("#genderTabs .tab").forEach(function (btn) {
         btn.addEventListener("click", function () {
-          Array.prototype.forEach.call(document.querySelectorAll("#genderTabs .tab"), function (b) { b.classList.remove("active"); });
-          btn.classList.add("active"); render(btn.dataset.gender);
+          document.querySelectorAll("#genderTabs .tab").forEach(function (b) {
+            b.classList.remove("active");
+            b.setAttribute("aria-selected", "false");
+          });
+          btn.classList.add("active");
+          btn.setAttribute("aria-selected", "true");
+          render(btn.dataset.gender);
         });
       });
     })();
