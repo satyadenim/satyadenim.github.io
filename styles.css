@@ -440,7 +440,8 @@ img { display: block; max-width: 100%; }
 .sg-lightbox-fig { margin:0; max-width:92vw; max-height:88vh; text-align:center; }
 .sg-lightbox-fig img { max-width:92vw; max-height:80vh; border-radius:12px; box-shadow:0 20px 60px rgba(0,0,0,.5); }
 .sg-lightbox-fig figcaption { color:#fff; margin-top:12px; font-weight:700; font-size:1rem; }
-.sg-lightbox-close { position:absolute; top:18px; right:22px; z-index:2; background:none; border:none; color:#fff; font-size:2.4rem; line-height:1; cursor:pointer; }
+.sg-lightbox-close { position:absolute; top:14px; right:14px; z-index:2; width:44px; height:44px; display:grid; place-items:center; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.25); border-radius:50%; color:#fff; font-size:1.9rem; line-height:1; cursor:pointer; }
+.sg-lightbox-close:hover { background:rgba(255,255,255,.26); }
 
 /* =====================================================================
    FOOTER  (single system: .site-footer grid + mini map + pills)
@@ -585,6 +586,9 @@ img { display: block; max-width: 100%; }
   .card-sq { width: 12px; height: 12px; }
   .section { padding: 24px 0; }
   .filters { gap: 7px; margin-bottom: 18px; }
+  #catFilters { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding-bottom: 6px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  #catFilters::-webkit-scrollbar { display: none; }
+  #catFilters .filter-btn { flex: 0 0 auto; white-space: nowrap; }
   .filter-btn { padding: 7px 13px; font-size: .8rem; }
   .coll-pill { padding: 7px 14px; font-size: .82rem; }
 
